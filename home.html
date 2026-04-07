@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tapendra Nepali Portfolio</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome for Icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+  /* --- Reset and Base --- */
+  * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body {background: #0f0f0f; color: #fff; overflow-x:hidden;}
+
+  /* --- Header --- */
+  header {text-align:center; padding:50px 20px;}
+  header h1 {font-size:3rem; color: #00ffff;}
+  header p {color:#aaa; font-size:1.2rem; margin-top:10px;}
+
+  /* --- Portfolio Section --- */
+  .portfolio {display:flex; flex-wrap:wrap; justify-content:center; gap:40px; padding:50px 20px;}
+
+  .card {
+    background: linear-gradient(145deg, #1c1c1c, #262626);
+    width:200px; height:220px; border-radius:20px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    cursor:pointer; transition: transform 0.5s, box-shadow 0.5s;
+    position:relative;
+  }
+  .card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,255,255,0.3);
+  }
+  .card img {
+    width:80px; height:80px; object-fit:contain; margin-bottom:15px;
+    transition: transform 0.5s;
+  }
+  .card:hover img {transform: rotate(20deg) scale(1.1);}
+  .card h3 {color:#00ffff; font-size:1.2rem; margin-bottom:10px;}
+
+  /* --- Description Overlay --- */
+  .desc-overlay {
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.9);
+    color:#00ffff; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    border-radius:20px; padding:20px; text-align:center;
+    opacity:0; pointer-events:none; transition: opacity 0.4s;
+  }
+  .card.active .desc-overlay {opacity:1; pointer-events:auto;}
+  .desc-overlay p {font-size:0.9rem; margin-bottom:15px;}
+  .close-btn {background:#00ffff; color:#000; padding:5px 10px; border:none; border-radius:5px; cursor:pointer;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tapendra Nepali</h1>
+  <p>Interactive Programming Languages Portfolio</p>
+</header>
+
+<section class="portfolio">
+  <!-- Card Example -->
+  <div class="card" data-desc="JavaScript is a versatile language used for web development, both frontend and backend.">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo">
+    <h3>JavaScript</h3>
+    <div class="desc-overlay">
+      <p>JavaScript is a versatile language used for web development, both frontend and backend.</p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <div class="card" data-desc="Python is popular for AI, ML, automation, and backend development.">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo">
+    <h3>Python</h3>
+    <div class="desc-overlay">
+      <p>Python is popular for AI, ML, automation, and backend development.</p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <div class="card" data-desc="HTML5 is the backbone of web content, providing structure and meaning.">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 Logo">
+    <h3>HTML5</h3>
+    <div class="desc-overlay">
+      <p>HTML5 is the backbone of web content, providing structure and meaning.</p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <div class="card" data-desc="CSS3 is used for styling web pages with modern layouts, animations, and responsive designs.">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 Logo">
+    <h3>CSS3</h3>
+    <div class="desc-overlay">
+      <p>CSS3 is used for styling web pages with modern layouts, animations, and responsive designs.</p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+
+  <div class="card" data-desc="C++ is a high-performance language used in system programming, game development, and more.">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ Logo">
+    <h3>C++</h3>
+    <div class="desc-overlay">
+      <p>C++ is a high-performance language used in system programming, game development, and more.</p>
+      <button class="close-btn">Close</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // JavaScript for Interactive Overlay
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      // Close all other overlays
+      cards.forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+
+    // Close button inside overlay
+    const closeBtn = card.querySelector('.close-btn');
+    closeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      card.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
